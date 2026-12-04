@@ -122,6 +122,7 @@ Owner: Niratorn (OB-GYN, Phichit Hospital). Started 2026-09-30.
 - A home-screen shortcut keeps the icon and name it was made with. Anyone who added the page before this change has to remove the shortcut and add it again.
 - dist/artifact.html is unchanged by this: the claude.ai artifact has no icon files beside it.
 - Not checked by a test: what iOS itself shows. The owner's phone is the check.
+- Image files must not go to D: through device_commit_files. On 2026-12-04 the four PNG files and icon.svg arrived there with provenance metadata added (each about 6 KB larger, the SVG with an extra `xmlns:c2pa` attribute), so their md5 no longer matched the commit. Text files were not touched. The fix: in device_bash, download each image from raw.githubusercontent.com at the commit hash into a folder outside mnt/, compare md5 with the clone, then `cp` into the D: folder.
 
 ## Security (reviewed 2026-09-30)
 - index.html carries a Content-Security-Policy meta written by build.py: `default-src 'none'`, scripts only by SHA-256 hash of the three inline blocks, the style block by hash, fonts from 'self', `connect-src 'none'` (nothing can be sent out), and `base-uri`, `form-action`, `object-src` 'none'. Any change in src/ changes the hashes, so always rebuild with build.py. A hand edit of index.html silently breaks the page.
