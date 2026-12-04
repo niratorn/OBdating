@@ -20,6 +20,17 @@ XLSX_CDN = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
 FONTS_CSS = ROOT / "fonts" / "fonts.css"
 
 TITLE = "วงล้ออายุครรภ์"
+# Name under the icon when the page is added to a phone's home screen. The icon files are
+# made by icons/make_icons.py. Neither the title of the page nor the artifact copy changes.
+APP_NAME = "PCH OB Dating"
+HOME_SCREEN = "\n".join([
+    f'<meta name="apple-mobile-web-app-title" content="{APP_NAME}">',
+    f'<meta name="application-name" content="{APP_NAME}">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">',
+    '<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">',
+    '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">',
+    '<link rel="manifest" href="manifest.webmanifest">',
+])
 GOOGLE_FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -76,6 +87,7 @@ def main():
         "style-src " + sha256(style_text),
         "font-src 'self'",
         "img-src 'self' data:",
+        "manifest-src 'self'",
         "connect-src 'none'",
         "base-uri 'none'",
         "form-action 'none'",
@@ -91,6 +103,7 @@ def main():
         '<meta name="referrer" content="no-referrer">',
         meta,
         f"<title>{TITLE}</title>",
+        HOME_SCREEN,
         f"<style>{style_text}</style>",
         "</head>",
         "<body>",

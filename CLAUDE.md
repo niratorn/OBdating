@@ -22,6 +22,7 @@ Owner: Niratorn (OB-GYN, Phichit Hospital). Started 2026-09-30.
 - `vendor/`: SheetJS Community Edition 0.18.5 (Apache 2.0) and its licence.
 - `fonts/`: self-hosted IBM Plex Sans Thai 400/500/600 and Trirong 500/600 (thai, latin, latin-ext subsets) from Fontsource 5.3.0, SIL OFL 1.1 licences included. `fonts/fonts.css` is inlined into index.html by build.py.
 - `tests/fixtures/dates.json`: 1544 date cases computed with Python datetime (independent of our JS), incl. every day around 29 Feb.
+- `icons/` and `manifest.webmanifest`: the home-screen icon and name (see Home-screen icon and name).
 - `deploy.bat`: publishes from the PC once Git for Windows is installed (see Deploy). `.nojekyll`, `.gitignore`, `.gitattributes`, `README.md` belong to the GitHub repo.
 
 ## Clinical rules (read the constants in src/core.js, never quote from memory)
@@ -110,6 +111,17 @@ Owner: Niratorn (OB-GYN, Phichit Hospital). Started 2026-09-30.
 - Live checks on 2026-10-02 (commit f94cbeb of that repo): /404.html answers 200 with the page, and /OBdating/ still opens the app. Two temporary files proved that /obdating/... and /OBDATING/... are served by that repo: both answered 200, then they were removed.
 - The redirect on the live site was confirmed by the owner on 2026-10-02: he tested on his phone and reported that it works. A cloud session cannot check this itself. The shell cannot reach niratorn.github.io, the Playwright MCP browser is limited to a few origins, and WebFetch shows a 404 without its body and runs no JavaScript. Before publishing, the redirect was tested in Chromium against a local stand-in for GitHub Pages serving this repo's real index.html (62 checks, plus 665 checks of the script's logic).
 - The first answer to a wrong-case address is still a 404 that redirects by script. A client that runs no JavaScript, such as a link preview, sees "not found". The address to share stays https://niratorn.github.io/OBdating/.
+
+## Home-screen icon and name (requested 2026-12-04)
+- The owner added the page to an iPhone home screen and got a grey tile with "ว": the page had no icon, so iOS drew the first letter of the title. He asked for a logo and for the name "PCH OB Dating" (PCH = Phichit Hospital, named as the source).
+- The name is set only for the home screen: `APP_NAME` in build.py writes `apple-mobile-web-app-title` and `application-name`, and `manifest.webmanifest` carries the same name for Android. The page `<title>` stays "วงล้ออายุครรภ์", so a browser tab and an ordinary bookmark still show the Thai title. The owner was told and did not ask to change it.
+- The icon is a pregnancy wheel drawn for this app in its own colours (`--t1`, `--t2`, `--t3`): a week scale of 40 ticks, three trimester sectors, a pointer at week 0 and a rivet. The owner sent a photo of a commercial paper wheel as the idea. Do not copy that product's artwork, colours or wording.
+- Files: `icons/make_icons.py` writes `icons/icon.svg` and renders `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` and `icon-32.png` with rsvg-convert. The PNG files are committed, so build.py and deploy.bat need no image tool. To change the icon, edit the script, run it, then `python build.py`.
+- The icon has no transparent area and no rounded corners of its own: iOS rounds the corners and would paint a transparent area black.
+- The policy gained `manifest-src 'self'`. The icons load under the `img-src 'self'` that was already there. The manifest says `display: browser`, so the page still opens in the browser with its address bar, as before.
+- A home-screen shortcut keeps the icon and name it was made with. Anyone who added the page before this change has to remove the shortcut and add it again.
+- dist/artifact.html is unchanged by this: the claude.ai artifact has no icon files beside it.
+- Not checked by a test: what iOS itself shows. The owner's phone is the check.
 
 ## Security (reviewed 2026-09-30)
 - index.html carries a Content-Security-Policy meta written by build.py: `default-src 'none'`, scripts only by SHA-256 hash of the three inline blocks, the style block by hash, fonts from 'self', `connect-src 'none'` (nothing can be sent out), and `base-uri`, `form-action`, `object-src` 'none'. Any change in src/ changes the hashes, so always rebuild with build.py. A hand edit of index.html silently breaks the page.
