@@ -20,6 +20,27 @@ XLSX_CDN = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
 FONTS_CSS = ROOT / "fonts" / "fonts.css"
 
 TITLE = "วงล้ออายุครรภ์"
+# Search engines. The public page is open to indexing so students can find it by searching
+# "OB dating". The artifact copy keeps noindex. SITE_URL must match the address Pages serves.
+SITE_URL = "https://niratorn.github.io/OBdating/"
+PAGE_TITLE = "PCH OB Dating | วงล้ออายุครรภ์ คำนวณ GA และ EDC"
+DESCRIPTION = (
+    "PCH OB Dating: เว็บคำนวณอายุครรภ์ (GA) และวันกำหนดคลอด (EDC) จาก LMP และอัลตราซาวด์ "
+    "พร้อมเกณฑ์ redating และบรรทัดรายงาน GA สำหรับนักศึกษาและแพทย์ "
+    "OB dating calculator for gestational age and due date."
+)
+SEO = "\n".join([
+    '<meta name="robots" content="index, follow">',
+    f'<meta name="description" content="{DESCRIPTION}">',
+    f'<link rel="canonical" href="{SITE_URL}">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="PCH OB Dating">',
+    f'<meta property="og:title" content="{PAGE_TITLE}">',
+    f'<meta property="og:description" content="{DESCRIPTION}">',
+    f'<meta property="og:url" content="{SITE_URL}">',
+    f'<meta property="og:image" content="{SITE_URL}icons/icon-512.png">',
+    '<meta property="og:locale" content="th_TH">',
+])
 # Name under the icon when the page is added to a phone's home screen. The icon files are
 # made by icons/make_icons.py. Neither the title of the page nor the artifact copy changes.
 APP_NAME = "PCH OB Dating"
@@ -101,8 +122,8 @@ def main():
         f'<meta http-equiv="Content-Security-Policy" content="{csp}">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
         '<meta name="referrer" content="no-referrer">',
-        meta,
-        f"<title>{TITLE}</title>",
+        SEO,
+        f"<title>{PAGE_TITLE}</title>",
         HOME_SCREEN,
         f"<style>{style_text}</style>",
         "</head>",
