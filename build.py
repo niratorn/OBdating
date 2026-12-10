@@ -23,10 +23,10 @@ TITLE = "วงล้ออายุครรภ์"
 # Search engines. The public page is open to indexing so students can find it by searching
 # "OB dating". The artifact copy keeps noindex. SITE_URL must match the address Pages serves.
 SITE_URL = "https://niratorn.github.io/OBdating/"
-PAGE_TITLE = "PCH OB Dating | วงล้ออายุครรภ์ คำนวณ GA และ EDC"
+PAGE_TITLE = "คำนวณอายุครรภ์ | วงล้ออายุครรภ์ GA และ EDC | PCH OB Dating"
 DESCRIPTION = (
-    "PCH OB Dating: เว็บคำนวณอายุครรภ์ (GA) และวันกำหนดคลอด (EDC) จาก LMP และอัลตราซาวด์ "
-    "พร้อมเกณฑ์ redating และบรรทัดรายงาน GA สำหรับนักศึกษาและแพทย์ "
+    "คำนวณอายุครรภ์ (GA) และวันกำหนดคลอด (EDC) ด้วยวงล้ออายุครรภ์ออนไลน์ PCH OB Dating "
+    "จาก LMP และอัลตราซาวด์ พร้อมเกณฑ์ redating และบรรทัดรายงาน GA สำหรับนักศึกษาแพทย์และแพทย์ "
     "OB dating calculator for gestational age and due date."
 )
 SEO = "\n".join([
@@ -39,6 +39,7 @@ SEO = "\n".join([
     f'<meta property="og:description" content="{DESCRIPTION}">',
     f'<meta property="og:url" content="{SITE_URL}">',
     f'<meta property="og:image" content="{SITE_URL}icons/icon-512.png">',
+    '<meta property="og:image:alt" content="วงล้ออายุครรภ์ PCH OB Dating">',
     '<meta property="og:locale" content="th_TH">',
 ])
 # Name under the icon when the page is added to a phone's home screen. The icon files are
