@@ -66,6 +66,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .app { max-width: 1120px; margin: 0 auto; padding-inline: 16px; padding-block: 16px 40px; }
 
+/* QR card: sits in the empty left margin of a wide desk monitor so students can scan the
+   screen. Hidden on narrower screens and in print, where it would cover the page. */
+.qr-card { display: none; }
+@media screen and (min-width: 1480px) {
+  .qr-card {
+    --qr-w: min(240px, calc((100vw - 1120px) / 2 - 48px));
+    display: block; position: fixed; z-index: 5; top: 84px;
+    left: calc(((100vw - 1120px) / 2 - var(--qr-w)) / 2);
+    width: var(--qr-w); padding: 12px; text-align: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  }
+  .qr-code { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .qr-title { margin: 10px 0 0; font-weight: 600; font-size: 0.98rem; }
+  .qr-url { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; word-break: break-all; }
+}
+
 /* Header */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
