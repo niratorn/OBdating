@@ -747,6 +747,40 @@ with sync_playwright() as p:
     violations = page.evaluate("window.__csp")
     check("sending data out is blocked", any(v.startswith("connect-src") for v in violations), str(violations))
     browser.close()
+
+# ---------------- 5. Link back to PCH ANC guide ----------------
+# The guide lives in another repo, so a stub answers for it. Which tab the browser brings to the
+# front is not visible to Playwright: here the tabs are counted and the guide must not reload.
+origin = f"http://127.0.0.1:{srv.server_address[1]}"
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    ctx = browser.new_context(viewport={"width": 1600, "height": 900})
+    ctx.add_init_script(CSP_WATCH)
+    stub = f'<title>ANC</title><a id="ob" href="{origin}/index.html" target="_blank" rel="opener">OB</a>'
+    ctx.route("**/anc/", lambda r: r.fulfill(body=stub, content_type="text/html"))
+    guide = ctx.new_page()
+    guide.goto(origin + "/anc/")
+    guide.evaluate("window.__kept = 1")
+    with ctx.expect_page() as info:
+        guide.click("#ob")
+    page = info.value
+    page.wait_for_load_state()
+    check("wide screen shows one ANC link", page.locator(".anc-link:visible").count() == 1 and page.locator(".anc-side").is_visible())
+    page.click(".anc-side")
+    page.wait_for_timeout(300)
+    check("back to the opener: no new tab, no reload", len(ctx.pages) == 2 and guide.evaluate("window.__kept") == 1, str(len(ctx.pages)))
+    check("ANC link breaks no policy", page.evaluate("window.__csp") == [], str(page.evaluate("window.__csp")))
+    guide.close()
+    with ctx.expect_page() as info:
+        page.click(".anc-side")
+    check("guide closed: opens a new tab", info.value.url == "https://niratorn.github.io/anc/", info.value.url)
+    for width in (1280, 390):
+        page.set_viewport_size({"width": width, "height": 844})
+        check(f"header ANC link at {width}", page.locator(".anc-top").is_visible() and not page.locator(".anc-side").is_visible())
+    boxes = [page.locator(s).bounding_box() for s in (".today-chip", ".anc-top")]
+    check("phone: link on the row of today's date", abs(boxes[0]["y"] - boxes[1]["y"]) < 12, str(boxes))
+    check("phone: no horizontal scroll with the link", page.evaluate("document.documentElement.scrollWidth") <= 390)
+    browser.close()
 srv.shutdown()
 
 print(f"{passed} passed, {failed} failed")

@@ -124,6 +124,12 @@ Owner: Niratorn (OB-GYN, Phichit Hospital). Started 2026-09-30.
 - Not checked by a test: what iOS itself shows. The owner's phone is the check.
 - Image files must not go to D: through device_commit_files. On 2026-12-04 the four PNG files and icon.svg arrived there with provenance metadata added (each about 6 KB larger, the SVG with an extra `xmlns:c2pa` attribute), so their md5 no longer matched the commit. Text files were not touched. The fix: in device_bash, download each image from raw.githubusercontent.com at the commit hash into a folder outside mnt/, compare md5 with the clone, then `cp` into the D: folder.
 
+## Link back to PCH ANC guide (requested 2026-12-25)
+- `.anc-link` appears twice in src/body.html: `.anc-side` under the QR card (1480 px and wider, the spot the owner marked) and `.anc-top` in the header on narrower screens. Only one shows at a time.
+- `goToAncGuide()` in src/app.js returns to the tab the guide is already in, without reloading it, when that tab opened this page or was opened by it. Browsers do not let a page find any other open tab, so otherwise it opens a new one.
+- It depends on the guide's own link here having `rel="opener"` (repo niratorn/niratorn.github.io, `anc/index.html`). With `noopener` it always opens a new tab.
+- Checked in a real Chromium window on 2026-12-25 (the guide's tab came to the front with its data kept). Not checked on an iPhone.
+
 ## Security (reviewed 2026-09-30)
 - index.html carries a Content-Security-Policy meta written by build.py: `default-src 'none'`, scripts only by SHA-256 hash of the three inline blocks, the style block by hash, fonts from 'self', `connect-src 'none'` (nothing can be sent out), and `base-uri`, `form-action`, `object-src` 'none'. Any change in src/ changes the hashes, so always rebuild with build.py. A hand edit of index.html silently breaks the page.
 - No inline `style="..."` attributes and no inline event handlers anywhere, because the policy blocks them. Use classes and addEventListener.

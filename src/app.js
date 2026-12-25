@@ -1543,6 +1543,35 @@
   })();
 
   /* ================================================================
+   * Back to PCH ANC guide
+   * A page can only bring forward a tab it is linked to: the tab that opened this one, or one
+   * this page opened. It cannot see any other open tab, so then the link opens a new tab.
+   * ================================================================ */
+  var ancTab = null;
+  function onAncGuide(w) {
+    // Reading the address throws when that tab has moved to another site.
+    try { return !!w && !w.closed && w.location.origin === location.origin && /^\/anc(\/|$)/.test(w.location.pathname); } catch (e) { return false; }
+  }
+  function goToAncGuide(ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    var w = onAncGuide(window.opener) ? window.opener : (onAncGuide(ancTab) ? ancTab : null);
+    if (w) {
+      ev.preventDefault();
+      // An empty address with the tab's own name brings it forward without reloading it,
+      // so the case being filled in there is kept.
+      if (!w.name) w.name = 'pch-anc-guide';
+      window.open('', w.name);
+      w.focus();
+      return;
+    }
+    w = window.open(ev.currentTarget.href, '_blank');
+    if (w) { ancTab = w; ev.preventDefault(); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.anc-link'), function (a) {
+    a.addEventListener('click', goToAncGuide);
+  });
+
+  /* ================================================================
    * Start
    * ================================================================ */
   buildWheel();
