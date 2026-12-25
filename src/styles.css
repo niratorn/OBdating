@@ -68,19 +68,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* QR card: sits in the empty left margin of a wide desk monitor so students can scan the
    screen. Hidden on narrower screens and in print, where it would cover the page. */
-.qr-card { display: none; }
+.side { display: none; }
 @media screen and (min-width: 1480px) {
-  .qr-card {
+  .side {
     --qr-w: min(240px, calc((100vw - 1120px) / 2 - 48px));
     display: block; position: fixed; z-index: 5; top: 84px;
     left: calc(((100vw - 1120px) / 2 - var(--qr-w)) / 2);
-    width: var(--qr-w); padding: 12px; text-align: center;
+    width: var(--qr-w);
+  }
+  .qr-card {
+    padding: 12px; text-align: center;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
   }
   .qr-code { display: block; width: 100%; height: auto; border-radius: 6px; }
   .qr-title { margin: 10px 0 0; font-weight: 600; font-size: 0.98rem; }
   .qr-url { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; word-break: break-all; }
 }
+
+/* Way back to PCH ANC guide: under the QR card on a wide screen, in the header on others. */
+.anc-link {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+  color: var(--ink); font-weight: 600; font-size: 0.92rem; line-height: 1.3; text-decoration: none;
+}
+.anc-link:hover { border-color: var(--accent); color: var(--accent); }
+.anc-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.anc-link small { font-weight: 400; font-size: 0.86em; color: var(--muted); }
+.anc-mark { width: 32px; height: 32px; flex: none; }
+.anc-side { display: flex; margin-top: 24px; padding: 12px; gap: 12px; font-size: 1.02rem; }
+.anc-side small { display: block; }
+.anc-side .anc-mark { width: 56px; height: 56px; }
+@media screen and (min-width: 1480px) { .anc-top { display: none; } }
+/* On a phone the short label keeps the link on the same row as today's date. */
+@media (max-width: 519px) { .app .top { column-gap: 10px; } .anc-top small { display: none; } .anc-top { padding: 3px 10px 3px 4px; gap: 7px; } }
+@media print { .anc-link { display: none; } }
 
 /* Header */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
